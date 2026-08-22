@@ -89,8 +89,8 @@ SERPAPI_API_KEY = os.environ.get('SERPAPI_API_KEY', '')
 
 def get_db():
     if DATABASE_URL:
-        # PostgreSQL（云端）
-        return psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
+        # PostgreSQL（云端）：必须开启 autocommit，否则 INSERT/UPDATE 不会真正落库
+        return psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor, autocommit=True)
     # MySQL（本地）
     return pymysql.connect(
         host=DB_CONFIG['host'], port=DB_CONFIG['port'],
