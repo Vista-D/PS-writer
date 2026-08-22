@@ -699,8 +699,9 @@ def get_config():
 # 调用：GET /api/_bootstrap_admin?secret=<PS_SECRET_KEY>
 @app.route('/api/_bootstrap_admin', methods=['GET'])
 def bootstrap_admin():
-    # 简单鉴权：用 PS_SECRET_KEY 防止任意调用
-    if request.args.get('secret') != app.secret_key:
+    # 简单鉴权：临时硬编码密钥（部署后再升级为 PS_SECRET_KEY）。用完可改回。
+    BOOTSTRAP_SECRET = os.environ.get('BOOTSTRAP_SECRET', 'init-admin-2026')
+    if request.args.get('secret') != BOOTSTRAP_SECRET:
         return jsonify(success=False, error='secret 不正确'), 403
     db = get_db()
     try:
