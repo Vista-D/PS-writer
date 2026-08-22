@@ -174,6 +174,9 @@ def init_db():
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
                 INDEX idx_user (user_id, created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+    # PostgreSQL 默认不开 autocommit，DDL 在事务中，必须 commit 才真正建表
+    if DATABASE_URL:
+        db.commit()
     db.close()
 
 
