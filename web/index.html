@@ -809,9 +809,172 @@
     .ai-section input { min-width: 0; width: 100%; }
     .btn-ai { width: 100%; }
   }
+
+  /* ===== 登录注册界面 ===== */
+  #loginOverlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.55);
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .auth-card {
+    width: 360px; max-width: 92vw;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+  .auth-card h2 { text-align: center; margin-bottom: 6px; }
+  .auth-card p.sub { text-align: center; color: var(--text-light); font-size: 13px; margin-bottom: 18px; }
+  .auth-card input {
+    width: 100%; box-sizing: border-box;
+    padding: 11px 14px; margin-bottom: 12px;
+    border: 1px solid var(--input-border); border-radius: 8px;
+    background: var(--input-bg); color: var(--text); font-size: 14px;
+  }
+  .auth-card input:focus { outline: none; border-color: var(--primary); }
+  .auth-btn {
+    width: 100%; padding: 12px; border: none; border-radius: 8px;
+    background: var(--primary); color: #fff; font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-top: 4px;
+  }
+  .auth-btn:hover { background: var(--primary-dark); }
+  .auth-switch {
+    margin-top: 14px; text-align: center; font-size: 13px; color: var(--text-light);
+  }
+  .auth-switch a { color: var(--primary); cursor: pointer; text-decoration: underline; }
+  .auth-error { color: #e74c3c; font-size: 13px; margin-bottom: 10px; min-height: 18px; text-align: center; }
+
+  /* ===== 顶部用户栏 ===== */
+  .user-bar {
+    position: fixed; top: 20px; right: 76px; z-index: 100;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .user-bar .username {
+    font-size: 13px; color: var(--text);
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 8px 14px;
+  }
+  .user-bar button {
+    font-size: 13px; padding: 8px 14px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--text); cursor: pointer;
+  }
+  .user-bar button:hover { border-color: var(--primary); color: var(--primary); }
+  .user-bar .btn-history { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .user-bar .btn-history:hover { background: var(--primary-dark); color: #fff; }
+
+  /* ===== 历史记录面板 ===== */
+  #historyOverlay {
+    position: fixed; inset: 0; z-index: 998;
+    background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center;
+  }
+  #historyOverlay.show { display: flex; }
+  .history-card {
+    width: 760px; max-width: 94vw; max-height: 82vh;
+    background: var(--card-bg); border-radius: 16px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+  .history-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 22px; border-bottom: 1px solid var(--border);
+  }
+  .history-head h3 { font-size: 17px; }
+  .history-head .close { cursor: pointer; font-size: 22px; color: var(--text-light); background: none; border: none; }
+  .history-list { padding: 12px 22px 20px; overflow-y: auto; flex: 1; }
+  .history-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 10px; cursor: pointer; transition: background 0.2s;
+  }
+  .history-item:hover { background: var(--highlight); }
+  .history-item .meta { flex: 1; min-width: 0; }
+  .history-item .meta .title { font-size: 14px; font-weight: 600; }
+  .history-item .meta .desc { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .history-item .del {
+    color: #e74c3c; cursor: pointer; font-size: 12px; padding: 4px 10px;
+    border: 1px solid #e74c3c; border-radius: 6px; background: none;
+  }
+  .history-item .del:hover { background: #e74c3c; color: #fff; }
+  .history-empty { text-align: center; color: var(--text-light); padding: 40px 0; font-size: 14px; }
+
+  /* ===== 历史详情 ===== */
+  #historyDetailOverlay {
+    position: fixed; inset: 0; z-index: 997;
+    background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center;
+  }
+  #historyDetailOverlay.show { display: flex; }
+  .detail-card {
+    width: 800px; max-width: 94vw; max-height: 86vh;
+    background: var(--card-bg); border-radius: 16px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+  .detail-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 22px; border-bottom: 1px solid var(--border);
+  }
+  .detail-head .close { cursor: pointer; font-size: 22px; color: var(--text-light); background: none; border: none; }
+  .detail-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+  .detail-body pre {
+    white-space: pre-wrap; word-break: break-word;
+    font-family: inherit; font-size: 14px; line-height: 1.8;
+  }
 </style>
 </head>
 <body>
+
+<!-- ===== 登录注册遮罩 ===== -->
+<div id="loginOverlay">
+  <div class="auth-card">
+    <h2>📝 PS 文书助手</h2>
+    <p class="sub" id="authSubtitle">登录后即可保存和查看历史文书</p>
+    <div class="auth-error" id="authError"></div>
+    <input id="authName" placeholder="用户名或邮箱" autocomplete="username">
+    <input id="authEmail" placeholder="邮箱（注册时填写）" autocomplete="email" style="display:none;">
+    <input id="authPass" type="password" placeholder="密码（至少6位）" autocomplete="current-password">
+    <button class="auth-btn" id="authBtn" onclick="handleAuth()">登 录</button>
+    <div class="auth-switch" id="authSwitch">
+      <span>没有账号？</span><a onclick="toggleAuthMode()">去注册</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 顶部用户栏 ===== -->
+<div class="user-bar" id="userBar" style="display:none;">
+  <span class="username" id="userName"></span>
+  <a class="admin-link" id="adminLink" href="/admin.html" style="display:none;">🛠️ 管理后台</a>
+  <button class="btn-history" onclick="openHistory()">📚 历史记录</button>
+  <button onclick="logout()">退出</button>
+</div>
+
+<!-- ===== 历史记录面板 ===== -->
+<div id="historyOverlay" onclick="if(event.target===this)closeHistory()">
+  <div class="history-card">
+    <div class="history-head">
+      <h3>📚 我的历史文书</h3>
+      <button class="close" onclick="closeHistory()">×</button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<!-- ===== 历史详情面板 ===== -->
+<div id="historyDetailOverlay" onclick="if(event.target===this)closeHistoryDetail()">
+  <div class="detail-card">
+    <div class="detail-head">
+      <h3 id="detailTitle">文书详情</h3>
+      <button class="close" onclick="closeHistoryDetail()">×</button>
+    </div>
+    <div class="detail-body">
+      <div id="detailMeta" style="font-size:13px;color:var(--text-light);margin-bottom:12px;"></div>
+      <pre id="detailContent"></pre>
+    </div>
+  </div>
+</div>
 
 <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="切换主题">🌙</div>
 <div class="lang-toggle" id="langToggle" onclick="toggleLang()">中文</div>
@@ -1235,48 +1398,12 @@
     <div id="freeTextSuggestions" class="free-suggestions" style="display:none;margin-top:10px;padding:12px 14px;background:var(--section-bg);border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.7;"></div>
   </div>
 
-  <!-- ★ AI 设置 -->
-  <div class="ai-section" id="aiSection">
-    <h3 data-i18n="ai_title">🤖 AI 增强生成</h3>
-    <div class="sub" data-i18n="ai_desc">
-      使用 AI（DeepSeek）将你的中文答案翻译润色成地道英文，效果远超模板生成。
-    </div>
-
-    <!-- 操作步骤指引 -->
-    <details class="ai-steps" id="aiSteps" style="margin-bottom:14px;">
-      <summary style="cursor:pointer;font-size:13px;color:var(--primary);font-weight:600;padding:6px 0;">📖 点我查看如何获取 API Key（共3步）</summary>
-      <div style="background:var(--section-bg);border-radius:10px;padding:14px 18px;margin-top:8px;font-size:13px;line-height:1.7;">
-        <p><strong>第 1 步：注册 DeepSeek 账号</strong></p>
-        <p>打开 <a href="https://platform.deepseek.com/sign_up" target="_blank" rel="noopener">platform.deepseek.com</a> → 手机号注册 → 新用户自动获赠 <strong>15 元体验金</strong></p>
-        <p style="margin-top:8px;"><strong>第 2 步：创建 API Key</strong></p>
-        <p>登录后点左侧「API Keys」→ 点「创建 API Key」→ 输入名称（如 <code>ps-writer</code>）→ 点「确认」</p>
-        <p style="margin-top:8px;"><strong>第 3 步：复制并粘贴</strong></p>
-        <p>复制生成的 <code>sk-xxxxxxxxxxxxxxxx</code> 格式的密钥 → 粘贴到下方输入框 → 点击「🤖 AI 生成」</p>
-        <p style="margin-top:10px;padding:8px 12px;background:var(--highlight);border-radius:8px;font-size:12px;">
-          💰 <strong>费用参考</strong>：15 元体验金约可生成 30 篇 Personal Statement，平均 <strong>0.5 元/篇</strong>
-        </p>
-      </div>
-    </details>
-
-    <div class="ai-row">
-      <input type="text" id="apiKeyInput" placeholder="在这里粘贴你的 sk-... DeepSeek API Key" value="">
-      <button class="btn-ai" id="btnAiGenerate" onclick="generateWithAI()">🤖 AI 生成</button>
-    </div>
-    <div class="ai-row" style="margin-top:8px;">
-      <label style="font-size:12px;color:var(--text-light);">🔒 AI 生成时，API Key 会经 CloudBase 云函数转发给 DeepSeek，不会持久化存储或用于其他用途</label>
-    </div>
-    <div class="ai-error" id="aiError"></div>
-    <div class="ai-method-toggle">
-      <button class="active" id="btnMethodTemplate" onclick="setMethod('template')">📝 模板生成（免费，无需 Key）</button>
-      <button id="btnMethodAI" onclick="setMethod('ai')">🤖 AI 生成（需 DeepSeek Key）</button>
-    </div>
-  </div>
-
   <!-- ★ 生成按钮 -->
   <div class="generate-section" id="generateSection">
     <h2 data-i18n="generate_title">🚀 一键生成 Personal Statement</h2>
-    <p id="genMethodLabel" data-i18n="gen_label_template">当前模式：📝 模板引擎（免费，中译英+润色）</p>
-    <button class="btn-generate" id="btnGenerate" onclick="handleGenerate()" data-i18n="gen_btn">
+    <p id="genMethodLabel" style="font-size:13px;color:var(--text-light);">🤖 AI 生成 | 由 CloudBase + DeepSeek 提供</p>
+    <div class="ai-error" id="aiError"></div>
+    <button class="btn-generate" id="btnGenerate" onclick="generateWithAI()" data-i18n="gen_btn">
       ✨ 生成我的 Personal Statement
     </button>
   </div>
@@ -1505,417 +1632,31 @@
     };
   }
 
-  // ============ Get Answer Helper ============
-  function getAns(data, id) {
-    const q = data.questions.find(x => x.id === id);
-    return q ? q.answer.trim() : '';
-  }
-  // 检查答案是否有效（跳过"无"、"没"、空等）
-  function isValid(ans) {
-    if (!ans || ans.length === 0) return false;
-    const noWords = ['无', '无。', '无。', '没有', '没有。', '没啥', '没什么',
-                     'None', 'none', 'N/A', 'n/a', 'NA', 'na', '没有经历',
-                     '没有相关经历', '暂无', '无相关经历', '目前没有'];
-    return !noWords.includes(ans.trim());
-  }
 
-  // ============ Generate PS (Template Engine) ============
-  function generatePS() {
-    const data = collectData();
-    if (!data) return;
 
-    // Check if enough data
-    const answered = data.questions.filter(q => q.answer.length > 0).length;
-    if (answered < 5) {
-      alert('请至少回答 5 个问题再生成，建议填完 30 题效果最佳！');
-      return;
-    }
 
-    const btn = document.getElementById('btnGenerate');
-    btn.disabled = true;
-    btn.innerHTML = '<div class="spinner"></div> 正在生成...';
 
-    setTimeout(() => {
-      try {
-        const ps = data.metadata.type === 'hongkong' ? generateHKPS(data) : generateUCASPS(data);
-        generatedPSText = ps;
-        pushVersion(ps, null, genMethod);
-        showPSPreview(ps, data);
-      } catch(e) {
-        alert('生成出错：' + e.message);
-      }
-      btn.disabled = false;
-      btn.innerHTML = '✨ 生成我的 Personal Statement';
-    }, 500);
-  }
 
-  // ================================================================
-  // ★★ 升级版引擎：中译英 + 润色 + 学术句式变体 ★★
-  // ================================================================
 
-  // ---------- 中英文词典（增强版）----------
-  const CN_EN_DICT = {
-    '激发': 'sparked', '培养': 'cultivated', '深入': 'in-depth', '探索': 'exploration',
-    '兴趣': 'interest', '热情': 'enthusiasm', '启发': 'inspired', '影响': 'influenced',
-    '参与': 'participated in', '负责': 'took responsibility for', '组织': 'organised',
-    '完成': 'accomplished', '获得': 'achieved', '提升': 'enhanced', '拓展': 'broadened',
-    '丰富': 'enriched', '锻炼': 'strengthened', '挑战': 'challenge',
-    '收获': 'gained valuable insights', '深刻': 'profound', '理解': 'understanding',
-    '思考': 'critical thinking', '分析': 'analysis', '解决': 'solved',
-    '团队': 'teamwork', '合作': 'collaboration', '领导': 'leadership',
-    '创新': 'innovation', '创造': 'creativity', '设计': 'designed',
-    '开发': 'developed', '研究': 'research', '实验': 'experimentation',
-    '项目': 'project', '竞赛': 'competition', '实习': 'internship',
-    '志愿': 'volunteered', '社团': 'extracurricular club', '学生会': 'student council',
-    '沟通': 'communication', '表达': 'articulation', '写作': 'academic writing',
-    '阅读': 'extensive reading', '自学': 'self-directed learning',
-    '坚持': 'perseverance', '努力': 'dedication', '突破': 'breakthrough',
-    '影响': 'impact', '反思': 'critical reflection', '视野': 'intellectual horizon',
-    '自信': 'confidence', '成长': 'personal growth', '意识到': 'came to realise',
-    // 扩展词汇
-    '参加': 'took part in', '学习': 'studied', '学到': 'learned', '教授': 'taught',
-    '老师': 'teacher', '课程': 'course', '科目': 'subject', '考试': 'examination',
-    '成绩': 'results', '分数': 'grade', '排名': 'ranking', '知识': 'knowledge',
-    '技能': 'skills', '能力': 'ability', '经验': 'experience', '机会': 'opportunity',
-    '目标': 'goal', '梦想': 'dream', '理想': 'aspiration', '计划': 'plan',
-    '选择': 'chose', '决定': 'decided', '认为': 'believe', '觉得': 'feel',
-    '发现': 'discovered', '找到': 'found', '创建': 'founded', '建立': 'built',
-    '帮助': 'assisted', '支持': 'supported', '贡献': 'contributed', '分享': 'shared',
-    '第一': 'first', '第二': 'second', '第三': 'third', '最后': 'finally',
-    '重要': 'important', '关键': 'crucial', '必要': 'essential', '主要': 'primary',
-    '优秀': 'outstanding', '出色': 'excellent', '良好': 'strong', '积极': 'positive',
-    '困难': 'difficulty', '挑战': 'challenge', '问题': 'problem', '方案': 'solution',
-    '方法': 'approach', '策略': 'strategy', '过程': 'process', '结果': 'outcome',
-    '因此': 'therefore', '从而': 'thereby', '此外': 'furthermore', '同时': 'meanwhile',
-    '比如': 'for instance', '例如': 'for example', '特别': 'especially', '尤其': 'particularly',
-    '学校': 'school', '大学': 'university', '学院': 'college', '专业': 'major',
-    '老师': 'teacher', '教授': 'professor', '同学': 'peers', '朋友': 'friends',
-    '家长': 'parents', '家庭': 'family', '父母': 'parents',
-    '时间': 'time', '时期': 'period', '阶段': 'stage', '学期': 'semester',
-    '暑假': 'summer vacation', '寒假': 'winter break', '期间': 'during',
-    '开始': 'began', '继续': 'continued', '结束': 'concluded',
-    '提高': 'improved', '加强': 'strengthened', '加深': 'deepened',
-    '实现': 'achieved', '推动': 'drove', '促进': 'promoted',
-    '担任': 'served as', '负责': 'was responsible for', '管理': 'managed',
-    '展示': 'demonstrated', '证明': 'proved', '体现': 'reflected',
-    '热爱': 'passionate about', '喜欢': 'enjoy', '享受': 'appreciate',
-    '实践': 'practice', '理论': 'theory', '应用': 'application',
-    '国际': 'international', '国内': 'domestic', '全球': 'global',
-    '文化': 'culture', '社会': 'society', '经济': 'economy',
-    '技术': 'technology', '科学': 'science', '工程': 'engineering',
-    '数学': 'mathematics', '物理': 'physics', '化学': 'chemistry',
-    '生物': 'biology', '历史': 'history', '文学': 'literature',
-    '哲学': 'philosophy', '心理': 'psychology', '教育': 'education',
-  };
 
-  // 检测文本是否含中文
-  function hasChinese(text) { return /[\u4e00-\u9fff]/.test(text); }
 
-  // ---------- 学术句式模板库 ----------
-  const ACADEMIC_PHRASES = {
-    motivation: [
-      'fuelled my determination to', 'deepened my commitment to',
-      'solidified my resolve to', 'reinforced my aspiration to',
-      'strengthened my desire to'
-    ],
-    learning: [
-      'enabled me to appreciate', 'provided me with a framework for understanding',
-      'offered me valuable insights into', 'deepened my comprehension of',
-      'sharpened my ability to analyse'
-    ],
-    discovery: [
-      'led me to discover', 'introduced me to the intriguing world of',
-      'opened my eyes to the complexities of', 'revealed the fascinating nature of',
-      'ignited my curiosity about'
-    ],
-    growth: [
-      'This experience taught me', 'Through this process, I developed',
-      'This challenge cultivated my', 'This opportunity enhanced my',
-      'Engaging with this allowed me to build'
-    ],
-    connection: [
-      'Furthermore', 'Moreover', 'In addition', 'Additionally',
-      'Beyond this', 'Complementing this'
-    ],
-    transition: [
-      'Consequently', 'As a result', 'This led me to',
-      'Building on this', 'Driven by this curiosity'
-    ],
-    reflection: [
-      'This made me realise that', 'I came to understand that',
-      'This experience underscored the importance of',
-      'It became evident to me that', 'I recognised that'
-    ]
-  };
 
-  // ---------- 内容提取函数：从中文里提取关键名词 ----------
-  function extractNouns(text) {
-    if (!text) return { nouns: [], numbers: [], rest: text };
-    // 提取数字/分数/奖项名
-    const numbers = text.match(/[\d.]+%?|[A-E]\*?\+?|前\d+%/g) || [];
-    // 提取英文/拼音专有名词
-    const nouns = text.match(/[A-Z][a-zA-Z]+(?:\s[A-Z][a-zA-Z]+)*/g) || [];
-    return { nouns, numbers, rest: text };
-  }
 
-  // ---------- 中译英处理器 ----------
-  function translateToEnglish(text, maxLen) {
-    if (!text) return '';
-    let result = text;
-    // 先用词典替换
-    for (const [cn, en] of Object.entries(CN_EN_DICT)) {
-      result = result.replace(new RegExp(cn, 'g'), en);
-    }
-    // 截断
-    if (maxLen && result.length > maxLen) result = result.substring(0, maxLen) + '...';
-    return result;
-  }
 
-  // ---------- 随机取句式 ----------
-  function randPhrase(category) {
-    const arr = ACADEMIC_PHRASES[category] || [];
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
 
-  // ---------- 中文→英文段落生成器（核心） ----------
-  function cnToEnSentence(cnText, context, maxChars) {
-    if (!cnText) return '';
-    
-    // 提取关键信息
-    const { nouns, numbers } = extractNouns(cnText);
-    
-    // 清理中文，保留关键内容
-    let cleaned = cnText
-      .replace(/[。，！？；：、""（）【】《》]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    
-    // 简单中译英（保留专有名词）
-    const translated = translateToEnglish(cleaned, maxChars || 200);
-    
-    // 根据上下文类型生成不同句式
-    const templates = {
-      hook: [
-        `It was "${nouns[0] || 'a defining experience'}" that ${randPhrase('motivation')} pursue ${context || 'this field'}.`,
-        `My encounter with ${nouns[0] || 'a pivotal experience'} ${randPhrase('discovery')} of ${context || 'my academic interest'}.`,
-      ],
-      academic: [
-        `${randPhrase('learning')} ${context}. ${translated}`,
-        `Through ${context}, ${randPhrase('growth')} ${translated}`,
-      ],
-      practice: [
-        `${randPhrase('growth')} ${translated}`,
-        `${randPhrase('connection')}, ${translated}`,
-      ],
-      reflection: [
-        `${randPhrase('reflection')} ${translated}`,
-        `${randPhrase('transition')}, ${translated}`,
-      ]
-    };
 
-    const pool = templates[context] || [translated];
-    let sentence = pool[Math.floor(Math.random() * pool.length)];
-    
-    // 如果翻译结果里有数字/成绩，确保保留
-    if (numbers.length > 0 && !sentence.includes(numbers[0])) {
-      sentence += ` (${numbers.join(', ')})`;
-    }
-    
-    return sentence;
-  }
 
-  // ---------- UCAS Generator (升级版) ----------
-  function generateUCASPS(data) {
-    const n = data.metadata.applicantName || '';
-    const a1 = getAns(data,1), a5 = getAns(data,5), a6 = getAns(data,6);
-    const a7 = getAns(data,7), a8 = getAns(data,8), a9 = getAns(data,9);
-    const a10 = getAns(data,10), a11 = getAns(data,11), a12 = getAns(data,12);
-    const a13 = getAns(data,13), a14 = getAns(data,14), a15 = getAns(data,15);
-    const a16 = getAns(data,16), a17 = getAns(data,17), a18 = getAns(data,18);
-    const a19 = getAns(data,19), a20 = getAns(data,20), a23 = getAns(data,23);
-    const a25 = getAns(data,25), a28 = getAns(data,28), a29 = getAns(data,29);
-    const a30 = getAns(data,30);
 
-    const major = a1 || 'your chosen subject';
-    const school = getAns(data,2) || 'my school';
-    const triggerText = a6 || a5;
-    const interestArea = a7;
-    const books = a8;
-    const courses = a9;
-    const insight = a10;
-    const project = a11;
-    const competition = a12;
-    const skills = a13;
-    const internship = a14;
-    const research = a15;
-    const club = a16;
-    const volunteer = a17;
-    const leadership = a19;
-    const career = a25;
-    const hobby = a29;
-    const extra = a30;
 
-    let ps = '';
-    let pCount = 0;
 
-    // === Paragraph 1: Hook ===
-    if (isValid(triggerText)) {
-      ps += cnToEnSentence(triggerText, 'hook', 250) + ' ';
-      ps += `This formative experience ignited a genuine passion for ${interestArea || major}, transforming an initial curiosity into a focused academic pursuit that has shaped my entire educational journey.`;
-    } else {
-      ps += `My decision to study ${major} at university stems from a deep intellectual curiosity about how this field shapes the world around us. I have long been fascinated by the ways in which ${major} continues to push the boundaries of human knowledge.`;
-    }
-    ps += '\n\n';
-    pCount++;
 
-    // === Paragraph 2: Academic Foundation ===
-    if (isValid(courses)) {
-      ps += `My academic journey at ${school} has provided a rigorous foundation. `;
-      // 英文化课程信息
-      const courseEn = translateToEnglish(courses, 100);
-      ps += `I have undertaken ${courseEn}, which `;
-      if (isValid(insight)) {
-        ps += cnToEnSentence(insight, 'academic', 200);
-      } else {
-        ps += `has deepened my understanding of the theoretical underpinnings of ${interestArea || major}.`;
-      }
-      ps += ' ';
-    }
-    if (!isValid(courses) && isValid(insight)) {
-      ps += cnToEnSentence(insight, 'academic', 300) + ' ';
-    }
-    if (isValid(skills)) {
-      const skillEn = translateToEnglish(skills, 80);
-      ps += `${randPhrase('connection')}, this has equipped me with essential competencies: ${skillEn}. `;
-    }
-    if (isValid(project) || isValid(competition)) {
-      if (isValid(project)) ps += translateToEnglish(project, 150) + '. ';
-      if (isValid(competition)) ps += translateToEnglish(competition, 100) + '. ';
-      ps += `These activities have sharpened my analytical thinking and problem-solving abilities.`;
-    }
-    ps += '\n\n';
-    pCount++;
 
-    // === Paragraph 3: Intellectual Extension ===
-    if (isValid(interestArea) || isValid(books) || isValid(project)) {
-      if (isValid(interestArea)) {
-        ps += `Within ${major}, I am particularly drawn to ${translateToEnglish(interestArea, 80)}. `;
-      }
-      if (isValid(books)) {
-        ps += `To extend my knowledge, I engaged with ${translateToEnglish(books, 200)}. `;
-      }
-      if (isValid(project)) {
-        ps += `${randPhrase('connection')}, I undertook ${translateToEnglish(project, 200)}. `;
-      }
-      ps += `These independent pursuits have allowed me to develop a deeper, more nuanced understanding of the field beyond the confines of the taught curriculum.`;
-      ps += '\n\n';
-      pCount++;
-    }
 
-    // === Paragraph 4: Practice & Impact ===
-    let practiceParts = [];
-    if (isValid(internship)) practiceParts.push(translateToEnglish(internship, 150));
-    if (isValid(research)) practiceParts.push(translateToEnglish(research, 150));
-    if (isValid(club)) practiceParts.push(translateToEnglish(club, 100));
-    if (isValid(volunteer)) practiceParts.push(translateToEnglish(volunteer, 150));
-    if (isValid(leadership)) practiceParts.push(translateToEnglish(leadership, 150));
 
-    if (practiceParts.length > 0) {
-      const opening = randPhrase('transition');
-      ps += `${opening.charAt(0).toUpperCase() + opening.slice(1)}, practical experiences have been equally formative. `;
-      ps += practiceParts.join(' ') + ' ';
-      ps += `These experiences have not only developed my capacity for effective collaboration and communication, but have also instilled in me a strong sense of social responsibility and a commitment to applying my skills for the benefit of others.`;
-      ps += '\n\n';
-      pCount++;
-    }
 
-    // === Paragraph 5: Conclusion & Future ===
-    if (isValid(career)) {
-      ps += `Looking ahead, I aspire to ${translateToEnglish(career, 100)}. `;
-    }
-    ps += `I am eager to immerse myself in the intellectual community at university, where I can engage with leading scholars and like-minded peers. `;
-    if (isValid(hobby)) {
-      ps += `${randPhrase('growth')} ${translateToEnglish(hobby, 100)}. `;
-    }
-    if (isValid(extra)) ps += translateToEnglish(extra, 150) + ' ';
-    ps += `I am fully committed to embracing the challenges of higher education and contributing meaningfully to the academic community.`;
 
-    return ps;
-  }
 
-  // ---------- Hong Kong Generator (升级版) ----------
-  function generateHKPS(data) {
-    const n = data.metadata.applicantName || '';
-    const a1 = getAns(data,1), a5 = getAns(data,5), a6 = getAns(data,6);
-    const a7 = getAns(data,7), a8 = getAns(data,8), a9 = getAns(data,9);
-    const a10 = getAns(data,10), a11 = getAns(data,11), a12 = getAns(data,12);
-    const a13 = getAns(data,13), a14 = getAns(data,14), a15 = getAns(data,15);
-    const a16 = getAns(data,16), a17 = getAns(data,17), a18 = getAns(data,18);
-    const a19 = getAns(data,19), a23 = getAns(data,23), a24 = getAns(data,24);
-    const a25 = getAns(data,25), a26 = getAns(data,26), a28 = getAns(data,28);
-    const a29 = getAns(data,29);
 
-    const major = a1 || 'your chosen subject';
-    const school = getAns(data,2) || 'my school';
-    const triggerText = a6 || a5;
-    const whyHK = a23;
-    const uniInfo = a24;
-    const career = a25;
-    const contribution = a26;
-    const background = a28;
-    const hobby = a29;
-
-    let ps = '';
-
-    // === Para 1: Motivation + Why Hong Kong ===
-    if (isValid(triggerText)) {
-      ps += cnToEnSentence(triggerText, 'hook', 200) + ' ';
-    }
-    ps += `I believe Hong Kong — a dynamic crossroads where Eastern and Western intellectual traditions converge — offers the ideal environment to pursue ${major}. `;
-    if (isValid(whyHK)) ps += translateToEnglish(whyHK, 150) + ' ';
-    if (isValid(uniInfo)) ps += translateToEnglish(uniInfo, 150) + ' ';
-    ps += '\n\n';
-
-    // === Para 2: Academic ===
-    ps += `My academic preparation at ${school} has been both rigorous and enriching. `;
-    const courses = a9;
-    if (isValid(courses)) ps += `I have studied ${translateToEnglish(courses, 100)}, `;
-    if (isValid(a10)) ps += cnToEnSentence(a10, 'academic', 200) + ' ';
-    if (isValid(a11)) ps += translateToEnglish(a11, 150) + ' ';
-    if (isValid(a12)) ps += translateToEnglish(a12, 100) + '. ';
-    if (isValid(a13)) ps += `I have developed strong competencies in ${translateToEnglish(a13, 80)}. `;
-    ps += `This solid academic grounding has prepared me well for the demands of university-level study.`;
-    ps += '\n\n';
-
-    // === Para 3: Practice & Values ===
-    let expParts = [];
-    if (isValid(a14)) expParts.push(translateToEnglish(a14, 150));
-    if (isValid(a15)) expParts.push(translateToEnglish(a15, 150));
-    if (isValid(a16)) expParts.push(translateToEnglish(a16, 100));
-    if (isValid(a17)) expParts.push(translateToEnglish(a17, 150));
-    if (isValid(a18)) expParts.push(a18.length > 50 ? translateToEnglish(a18, 100) : a18);
-    if (isValid(a19)) expParts.push(translateToEnglish(a19, 150));
-    if (expParts.length > 0) {
-      ps += `${randPhrase('connection').charAt(0).toUpperCase() + randPhrase('connection').slice(1)}, my experiences beyond the classroom have been equally valuable. `;
-      ps += expParts.join(' ') + ' ';
-      ps += `These opportunities have cultivated my leadership abilities, cross-cultural awareness, and a deep commitment to contributing positively to society.`;
-      ps += '\n\n';
-    }
-
-    // === Para 4: Personal Qualities ===
-    if (isValid(background) || isValid(contribution) || isValid(hobby)) {
-      if (isValid(background)) ps += translateToEnglish(background, 200) + ' ';
-      if (isValid(contribution)) ps += `I believe I can bring a unique perspective to the university community: ${translateToEnglish(contribution, 200)}. `;
-      if (isValid(hobby)) ps += translateToEnglish(hobby, 100) + ' ';
-      ps += '\n\n';
-    }
-
-    // === Para 5: Future ===
-    ps += `My long-term aspiration is to ${isValid(career) ? translateToEnglish(career, 100) : 'build a meaningful career in ' + major}. `;
-    ps += `I am confident that studying in Hong Kong will not only equip me with world-class academic training but also broaden my global perspective. I look forward to growing as both a scholar and a responsible global citizen, and to making a lasting contribution to the university and beyond.`;
-
-    return ps;
-  }
 
   // ============ Show PS Preview ============
   function showPSPreview(ps, data) {
@@ -1927,12 +1668,6 @@
     const stats = document.getElementById('psStats');
     const type = data.metadata.type;
     let statsHTML = '';
-    // 检查是否含中文
-    const cnMatch = ps.match(/[\u4e00-\u9fff]+/g);
-    if (cnMatch && genMethod === 'template') {
-      statsHTML += `<span class="stat warning">⚠️ 含中文：推荐切换到 AI 模式生成纯英文</span> `;
-    }
-
     if (type === 'ucas') {
       statsHTML = `
         <span class="stat">📊 字符(不计空格): ${charNoSpace} / 4000 ${charNoSpace > 4000 ? '⚠️' : '✅'}</span>
@@ -1945,10 +1680,6 @@
         <span class="stat">📏 字符: ${charTotal}</span>
         <span class="stat">📃 行数: ${lines}</span>
       `;
-    }
-
-    if (hasChinese(ps)) {
-      statsHTML += `<span class="stat warning">⚠️ 仍有中文，建议用 AI 生成获得更地道英文</span>`;
     }
 
     stats.innerHTML = statsHTML;
@@ -2097,38 +1828,24 @@
   // ============ 自动检查：文书与学校要求匹配度 ============
   /** 自动触发（无 alert，静默运行） */
   function autoCheckPS() {
-    const apiKey = document.getElementById('apiKeyInput').value.trim();
     const resultsDiv = document.getElementById('checkResults');
     const contentDiv = document.getElementById('checkResultsContent');
-
-    if (!apiKey) {
-      // 无 API Key 时显示小提示，引导用户填入
-      resultsDiv.style.display = 'block';
-      contentDiv.innerHTML = `<p style="color:var(--text-light);margin:0;">${i18n[currentLang].check_no_key}</p>`;
-      return;
-    }
 
     // 开始自动检查
     resultsDiv.style.display = 'block';
     contentDiv.innerHTML = `<p style="color:var(--text-light);margin:0;">${i18n[currentLang].check_loading}</p>`;
 
     // 延迟一点执行，避免阻塞渲染
-    setTimeout(() => runCheck(apiKey), 100);
+    setTimeout(() => runCheck(HARDCODED_API_KEY), 100);
   }
 
   /** 手动重新检查 */
   async function checkPSRequirements() {
-    const apiKey = document.getElementById('apiKeyInput').value.trim();
-    if (!apiKey) {
-      showError('检查需要 AI 能力，请先输入 DeepSeek API Key');
-      document.getElementById('aiSteps').setAttribute('open', '');
-      return;
-    }
     const btn = document.getElementById('btnCheckPS');
     btn.disabled = true;
     btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:4px;vertical-align:middle;"></span> 检查中...';
     try {
-      await runCheck(apiKey);
+      await runCheck(HARDCODED_API_KEY);
     } finally {
       btn.disabled = false;
       btn.innerHTML = '🔄 重新检查';
@@ -2378,28 +2095,15 @@
   }
 
   // ============ AI Generation ============
-  let genMethod = 'template'; // 'template' | 'ai'
-
-  function setMethod(m) {
-    genMethod = m;
-    document.getElementById('btnMethodTemplate').classList.toggle('active', m === 'template');
-    document.getElementById('btnMethodAI').classList.toggle('active', m === 'ai');
-    document.getElementById('genMethodLabel').textContent =
-      m === 'ai' ? '当前模式：🤖 AI 生成（DeepSeek API）' : '当前模式：📝 模板引擎（免费，中译英+润色）';
-    localStorage.setItem('ps_gen_method', m);
-    // 选择 AI 时自动展开获取 API Key 的步骤
-    if (m === 'ai') {
-      document.getElementById('aiSteps').setAttribute('open', '');
-    }
-  }
-
-  function handleGenerate() {
-    if (genMethod === 'ai') {
-      generateWithAI();
-    } else {
-      generatePS();
-    }
-  }
+  // API Key 从后端 /api/config 获取（后端从环境变量读取），不再硬编码在前端代码
+  let HARDCODED_API_KEY = '';
+  (async function loadApiKey() {
+    try {
+      const res = await fetch('/api/config');
+      const data = await res.json();
+      if (data.config && data.config.deepseekApiKey) HARDCODED_API_KEY = data.config.deepseekApiKey;
+    } catch(e) { /* 无后端时忽略，AI 生成会走 CloudBase 云函数 */ }
+  })();
 
   function showError(msg) {
     const el = document.getElementById('aiError');
@@ -2456,6 +2160,13 @@
     if (type === 'ucas') {
       sysPrompt = `你是 UCAS Personal Statement 写作专家。请严格按以下要求撰写：
 
+## 禁止编造（必须遵守）
+- 只使用用户提供的信息，**绝对不要编造**用户没有写过的经历、课程、奖项、书籍、项目等
+- 用户只写了一句话 → 就用这一句话组织内容，不要自行扩充出完整段落
+- 如果某个主题用户完全没有提供素材 → 跳过该段落，而不是虚构内容填充
+- 不要用「例如…」「比如…」引出虚构的例子
+- 不要使用 "I also participated in..." 等笼统句来弥补缺失内容
+
 ## 格式要求（必须遵守）
 - 全文必须是纯英文文本，不要添加标题、编号或"段落一"等标记
 - 每段之间空一行，段落本身不要缩进
@@ -2481,6 +2192,13 @@
 - 全文语气：自信、学术、个性化`;
     } else {
       sysPrompt = `你是香港大学 Personal Statement 写作专家。请严格按以下要求撰写：
+
+## 禁止编造（必须遵守）
+- 只使用用户提供的信息，**绝对不要编造**用户没有写过的经历、课程、奖项、书籍、项目等
+- 用户只写了一句话 → 就用这一句话组织内容，不要自行扩充出完整段落
+- 如果某个主题用户完全没有提供素材 → 跳过该段落，而不是虚构内容填充
+- 不要用「例如…」「比如…」引出虚构的例子
+- 不要使用 "I also participated in..." 等笼统句来弥补缺失内容
 
 ## 格式要求（必须遵守）
 - 全文纯英文，不要添加标题、编号等标记
@@ -2512,14 +2230,7 @@
     const data = collectData();
     if (!data) return;
 
-    const apiKey = document.getElementById('apiKeyInput').value.trim();
-    if (!apiKey) {
-      showError('请先输入你的 DeepSeek API Key（点击上方"点我查看如何获取"查看教程）');
-      document.getElementById('apiKeyInput').focus();
-      return;
-    }
     hideError();
-    localStorage.setItem('ps_api_key', apiKey);
 
     const answered = data.questions.filter(q => q.answer.length > 0).length;
     if (answered < 3) {
@@ -2527,11 +2238,9 @@
       return;
     }
 
-    const btn = document.getElementById('btnAiGenerate');
     const genBtn = document.getElementById('btnGenerate');
-    btn.disabled = true;
     genBtn.disabled = true;
-    btn.innerHTML = '<span style="display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:6px;vertical-align:middle;"></span> AI 生成中（约10秒）...';
+    genBtn.innerHTML = '<span style="display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:6px;vertical-align:middle;"></span> AI 生成中（约10秒）...';
 
     try {
       // 方案1：CloudBase 云函数（优先）
@@ -2543,7 +2252,7 @@
           });
           const res = await app.callFunction({
             name: 'generate-ps',
-            data: { apiKey, type: data.metadata.type, name: data.metadata.applicantName, questions: data.questions }
+            data: { apiKey: HARDCODED_API_KEY, type: data.metadata.type, name: data.metadata.applicantName, questions: data.questions }
           });
           if (res.result && res.result.success) {
             generatedPSText = res.result.ps;
@@ -2551,6 +2260,7 @@
             pushVersion(res.result.ps, res.result.stats || {}, 'ai');
             showPSPreview(res.result.ps, data);
             scrollPreview();
+            saveDocToServer(res.result.ps, res.result.stats || {});
             return;
           }
         } catch(cbErr) { console.warn('CloudBase function failed:', cbErr); }
@@ -2560,7 +2270,7 @@
       const promptData = getAIPrompt(data.metadata.type, data.questions);
       const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${HARDCODED_API_KEY}` },
         body: JSON.stringify({
           model: 'deepseek-chat',
           messages: [{ role: 'system', content: promptData.system }, { role: 'user', content: promptData.user }],
@@ -2590,12 +2300,13 @@
       pushVersion(ps, {}, 'ai');
       showPSPreview(ps, data);
       scrollPreview();
+      saveDocToServer(ps, {});
 
     } catch (e) {
-      showError(e.message || '调用失败。如果一直失败可以尝试模板生成模式。');
+      showError(e.message || '调用 AI 失败，请稍后重试。');
     } finally {
-      btn.disabled = false;
-      btn.innerHTML = '🤖 AI 生成';
+      genBtn.disabled = false;
+      genBtn.innerHTML = '✨ 生成我的 Personal Statement';
       genBtn.disabled = false;
     }
   }
@@ -2606,13 +2317,7 @@
     }, 300);
   }
 
-  // Save/load API key
-  function loadApiKey() {
-    const saved = localStorage.getItem('ps_api_key');
-    if (saved) document.getElementById('apiKeyInput').value = saved;
-    const method = localStorage.getItem('ps_gen_method');
-    if (method) setMethod(method);
-  }
+
 
   // ============ Utility ============
   function clearAll() {
@@ -2643,13 +2348,6 @@
 
   // ============ 自由补充：AI 建议写作方向 ============
   async function suggestFreeText() {
-    const apiKey = document.getElementById('apiKeyInput').value.trim();
-    if (!apiKey) {
-      alert('需要先输入 DeepSeek API Key 才能使用 AI 建议功能');
-      document.getElementById('aiSteps').setAttribute('open', '');
-      return;
-    }
-
     const btn = document.querySelector('.free-text-actions button');
     btn.disabled = true;
     btn.innerHTML = '⏳ 生成中...';
@@ -2691,7 +2389,7 @@ ${userInfo}
           });
           const res = await app.callFunction({
             name: 'generate-ps',
-            data: { mode: 'check', apiKey, psText: '', type: 'ucas', targetUniversity: 'suggestion', major: '' }
+            data: { mode: 'check', apiKey: HARDCODED_API_KEY, psText: '', type: 'ucas', targetUniversity: 'suggestion', major: '' }
           });
           // 云函数不适合此场景，降级到直连
           throw new Error('fallback');
@@ -2701,7 +2399,7 @@ ${userInfo}
       // 直连 DeepSeek
       const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${HARDCODED_API_KEY}` },
         body: JSON.stringify({
           model: 'deepseek-chat',
           messages: [{ role: 'system', content: prompt }, { role: 'user', content: '请给出建议' }],
@@ -3087,16 +2785,6 @@ ${userInfo}
       }
     });
 
-    // 翻译 method label（非 data-i18n，动态内容）
-    const methodLabel = document.getElementById('genMethodLabel');
-    if (methodLabel && genMethod) {
-      if (genMethod === 'ai') {
-        methodLabel.textContent = lang.gen_label_ai;
-      } else {
-        methodLabel.textContent = lang.gen_label_template;
-      }
-    }
-
     // 刷新动态文本
     updateProgress();
     // 刷新各题字符计数
@@ -3129,18 +2817,204 @@ ${userInfo}
     document.getElementById('progressText').textContent = lang.progress_fmt(answered, totalQuestions);
   };
 
-  // 让 setMethod 用当前语言
-  const _origSetMethod = setMethod;
-  setMethod = function(m) {
-    _origSetMethod(m);
-    applyLang();
-  };
-
   // ============ Init ============
   loadFromLocal();
-  loadApiKey();
   updateProgress();
   initLang(); // 初始化语言偏好
+
+  // ============ 登录注册系统 ============
+  let authMode = 'login'; // 'login' | 'register'
+  const $el = (id) => document.getElementById(id);
+
+  function checkLogin() {
+    fetch('/api/me').then(r => r.json()).then(d => {
+      if (d.logged_in) {
+        showUser(d.user);
+      } else {
+        $el('loginOverlay').style.display = 'flex';
+      }
+    }).catch(() => {
+      // 后端未启动时跳过登录，保持本地页面可用
+      console.warn('后端服务不可用，跳过登录');
+    });
+  }
+
+  function showUser(user) {
+    $el('loginOverlay').style.display = 'none';
+    $el('userBar').style.display = 'flex';
+    $el('userName').textContent = `👤 ${user.username}`;
+    // 管理员才显示"管理后台"入口
+    const isAdmin = user.role === 'admin';
+    $el('adminLink').style.display = isAdmin ? 'inline-flex' : 'none';
+  }
+
+  function toggleAuthMode() {
+    authMode = authMode === 'login' ? 'register' : 'login';
+    $el('authBtn').textContent = authMode === 'login' ? '登 录' : '注 册';
+    $el('authSubtitle').textContent = authMode === 'login'
+      ? '登录后即可保存和查看历史文书'
+      : '注册一个新账号，开始你的文书之旅';
+    $el('authName').placeholder = authMode === 'login' ? '用户名或邮箱' : '用户名（2-20字符）';
+    $el('authEmail').style.display = authMode === 'login' ? 'none' : 'block';
+    $el('authError').textContent = '';
+    // 底部切换链接文案同步变化
+    $el('authSwitch').innerHTML = authMode === 'login'
+      ? '<span>没有账号？</span><a onclick="toggleAuthMode()">去注册</a>'
+      : '<span>已有账号？</span><a onclick="toggleAuthMode()">去登录</a>';
+  }
+
+  async function handleAuth() {
+    const name = $el('authName').value.trim();
+    const email = $el('authEmail').value.trim();
+    const pass = $el('authPass').value;
+    $el('authError').textContent = '';
+
+    if (!name || !pass) { $el('authError').textContent = '请填写必填项'; return; }
+    if (authMode === 'register' && !email) { $el('authError').textContent = '注册请填写邮箱'; return; }
+
+    const url = authMode === 'login' ? '/api/login' : '/api/register';
+    const body = authMode === 'login'
+      ? { account: name, password: pass }
+      : { username: name, email: email, password: pass };
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.success) {
+        showUser(data.user);
+        alert(authMode === 'login' ? '✅ 登录成功！' : '✅ 注册成功！');
+      } else {
+        $el('authError').textContent = data.error || '操作失败，请重试';
+      }
+    } catch (e) {
+      $el('authError').textContent = '无法连接服务器，请确认已运行 python app.py';
+    }
+  }
+
+  async function logout() {
+    await fetch('/api/logout', { method: 'POST' }).catch(() => {});
+    location.reload();
+  }
+
+  // 回车键提交登录
+  $el('authPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAuth(); });
+
+  // ============ 历史记录 ============
+  async function openHistory() {
+    try {
+      const res = await fetch('/api/docs');
+      const data = await res.json();
+      if (!data.success) { alert(data.error || '获取失败'); return; }
+      const list = $el('historyList');
+      if (data.docs.length === 0) {
+        list.innerHTML = '<div class="history-empty">📭 还没有保存过文书，去生成一篇吧！</div>';
+      } else {
+        list.innerHTML = data.docs.map(d => {
+          const typeLabel = d.doc_type === 'ucas' ? '🇬🇧 UCAS' : '🇭🇰 香港';
+          const aiLabel = d.ai_mode ? '🤖 AI' : '📝 模板';
+          const uni = d.target_university || '未填大学';
+          const major = d.major || '未填专业';
+          return `<div class="history-item" onclick="viewHistory(${d.id})">
+            <div class="meta">
+              <div class="title">${aiLabel} ${typeLabel} · ${uni} · ${major}</div>
+              <div class="desc">${d.created_at} · ${d.text_len || 0} 字符</div>
+            </div>
+            <button class="del" onclick="event.stopPropagation();deleteHistory(${d.id})">🗑️ 删除</button>
+          </div>`;
+        }).join('');
+      }
+      $el('historyOverlay').classList.add('show');
+    } catch (e) {
+      alert('获取历史记录失败：' + e.message);
+    }
+  }
+
+  function closeHistory() {
+    $el('historyOverlay').classList.remove('show');
+  }
+
+  async function viewHistory(id) {
+    try {
+      const res = await fetch('/api/docs/' + id);
+      const data = await res.json();
+      if (!data.success) { alert(data.error || '获取失败'); return; }
+      const d = data.doc;
+      $el('detailTitle').textContent = `文书 #${d.id}`;
+      $el('detailMeta').textContent = `${d.doc_type === 'ucas' ? '🇬🇧 UCAS' : '🇭🇰 香港'} · ${d.created_at} · ${d.ai_mode ? '🤖 AI 生成' : '📝 模板生成'}`;
+      $el('detailContent').textContent = d.ps_text || '(空)';
+      $el('historyDetailOverlay').classList.add('show');
+    } catch (e) {
+      alert('获取详情失败：' + e.message);
+    }
+  }
+
+  function closeHistoryDetail() {
+    $el('historyDetailOverlay').classList.remove('show');
+  }
+
+  async function deleteHistory(id) {
+    if (!confirm('确定删除这条记录吗？')) return;
+    try {
+      const res = await fetch('/api/docs/' + id, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) { openHistory(); }
+      else { alert(data.error || '删除失败'); }
+    } catch (e) {
+      alert('删除失败：' + e.message);
+    }
+  }
+
+  // ============ 保存文书到服务器 ============
+  async function saveDocToServer(ps, stats) {
+    const data = collectData();
+    if (!data) return;
+    // 从 Q1（目标大学和专业）提取大学、专业信息，便于管理员评分时自动带入
+    const q1 = data.questions.find(q => q.id === 1);
+    const targetInfo = q1 ? q1.answer.trim() : '';
+    // 常见的分隔符：中英文逗号、顿号、换行
+    const parts = targetInfo.split(/[,，、\n]/).map(s => s.trim()).filter(Boolean);
+    const targetUniversity = parts[0] || '';
+    const major = parts[1] || '';
+    try {
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ps: ps,
+          type: data.metadata.type,
+          targetUniversity: targetUniversity,
+          major: major,
+          questions: data.questions,
+          aiMode: true,
+          stats: stats || {}
+        })
+      });
+      const d = await res.json();
+      if (d.success) {
+        showSaveToast('💾 已保存到云端');
+      } else if (res.status === 401) {
+        alert('登录已过期，请重新登录');
+        location.reload();
+      }
+    } catch (e) {
+      console.warn('保存到服务器失败：', e);
+    }
+  }
+
+  function showSaveToast(msg) {
+    const el = $el('saveIndicator');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show', 'done');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  // 页面加载时检查登录状态
+  checkLogin();
 </script>
 
 </body>

@@ -1,0 +1,26 @@
+# Render Blueprint 配置：一键部署 PS 文书助手（Flask + PostgreSQL）
+# 在 Render 控制台 "New -> Blueprint" 粘贴本仓库即可自动创建
+services:
+  - type: web
+    name: ps-writer
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:10000"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ps-writer-db
+          property: connectionString
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: PS_SECRET_KEY
+        generateValue: true
+
+databases:
+  - name: ps-writer-db
+    plan: free
+    databaseName: ps_writer
+    user: ps_writer
