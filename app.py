@@ -697,9 +697,17 @@ def index():
     return app.send_static_file('index.html')
 
 
-if __name__ == '__main__':
+# ==================== 自动建库建表（关键） ====================
+# gunicorn 加载本模块时不会执行 __main__，因此必须在这里调用 init_db()
+# 确保云环境（Render）启动时自动创建 users / documents 表
+try:
     init_db()
-    print('MySQL 连接成功，数据库已就绪。')
+    print('[init_db] 数据库表已就绪')
+except Exception as _init_err:
+    print(f'[init_db] 初始化跳过或失败: {_init_err}')
+
+
+if __name__ == '__main__':
     print('本机访问:   http://localhost:5000')
     # 打印局域网地址，供同网段设备访问
     try:
