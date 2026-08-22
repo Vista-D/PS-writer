@@ -722,6 +722,61 @@ def bootstrap_admin():
         db.close()
 
 
+# ==================== 诊断：查看数据库状态 ====================
+# 用于排查数据库连接/数据问题
+@app.route('/api/_db_state', methods=['GET'])
+def db_state():
+    out = {
+        'database_url_set': bool(DATABASE_URL),
+        'database_url_preview': (DATABASE_URL[:50] + '...') if DATABASE_URL else None,
+        'tables': {},
+        'user_count': 0,
+        'admin_count': 0,
+        'first_user': None,
+        'all_users': []
+    }
+    try:
+        db = get_db()
+        with db.cursor() as cur:
+            cur.execute("SELECT table_name FROM information_schema.tables WHERE table_schema='public' ORDER BY table_name")
+            out['tables'] = [r.get('table_name') if isinstance(r, dict) else r[0] for r in cur.fetchall()]
+            try:
+                cur.execute("SELECT COUNT(*) AS n FROM users")
+                out['user_count'] = cur.fetchone()['n']
+                cur.execute("SELECT COUNT(*) AS n FROM users WHERE role='admin'")
+                out['admin_count'] = cur.fetchone()['n']
+                cur.execute("SELECT id, username, email, role, created_at FROM users ORDER BY id")
+                rows = cur.fetchall()
+                out['all_users'] = []
+                for r in rows:
+                    if isinstance(r, dict):
+                        if 'created_at' in r and r['created_at']:
+                            r['created_at'] = str(r['created_at'])
+                        out['all_users'].append(r)
+                    else:
+                        out['all_users'].append({
+                            'id': r[0], 'username': r[1], 'email': r[2],
+                            'role': r[3], 'created_at': str(r[4]) if r[4] else None
+                        })
+                if rows:
+                    first = rows[0]
+                    if isinstance(first, dict):
+                        out['first_user'] = {
+                            'id': first['id'], 'username': first['username'],
+                            'email': first.get('email'), 'role': first.get('role')
+                        }
+                    else:
+                        out['first_user'] = {
+                            'id': first[0], 'username': first[1], 'email': first[2], 'role': first[3]
+                        }
+            except Exception as e:
+                out['users_table_error'] = str(e)
+        db.close()
+    except Exception as e:
+        out['connection_error'] = str(e)
+    return jsonify(success=True, state=out)
+
+
 # ==================== 托管前端页面 ====================
 @app.route('/')
 def index():
