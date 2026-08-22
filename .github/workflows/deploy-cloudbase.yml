@@ -3,8 +3,7 @@
 name: Deploy to CloudBase
 
 on:
-  push:
-    branches: [main, master]
+  # 已改用 Render 部署，此工作流停用（仅保留手动触发备用）
   workflow_dispatch: # 支持手动触发
 
 jobs:
