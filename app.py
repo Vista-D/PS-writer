@@ -786,6 +786,40 @@ def index():
     return app.send_static_file('index.html')
 
 
+# ==================== 诊断：查看 API Key 加载情况 ====================
+@app.route('/api/_env_check',)
+def env_check():
+    def mask_k(k):
+        v = os.environ.get(k, '')
+        if not v: return '(未设置)'
+        if len(v) <= 8: return '***'
+        return v[:4] + '***' + v[-4:] + f' (长度{len(v)})'
+    return jsonify(success=True, env={
+        'DEEPSEEK_API_KEY': mask_k('DEEPSEEK_API_KEY'),
+        'SERPAPI_API_KEY': mask_k('SERPAPI_API_KEY'),
+        'PS_SECRET_KEY_set': bool(os.environ.get('PS_SECRET_KEY')),
+        'DATABASE_URL_set': bool(os.environ.get('DATABASE_URL')),
+        'DB_NAME': os.environ.get('DB_NAME', '(默认)'),
+    })
+
+
+# ==================== 诊断：测试 DeepSeek API 调用 ====================
+@app.route('/api/_test_deepseek',)
+def test_deepseek():
+    if not DEEPSEEK_API_KEY:
+        return jsonify(success=False, error='DEEPSEEK_API_KEY 未配置')
+    try:
+        resp = requests.post(
+            DEEPSEEK_API_URL,
+            headers={'Authorization': f'Bearer {DEEPSEEK_API_KEY}', 'Content-Type': 'application/json'},
+            json={'model': DEEPSEEK_MODEL, 'messages': [{'role': 'user', 'content': 'hi'}], 'max_tokens': 5},
+            timeout=30,
+        )
+        return jsonify(success=True, status=resp.status_code, body=resp.text[:500])
+    except Exception as e:
+        return jsonify(success=False, error=str(e))
+
+
 # ==================== 自动建库建表（关键） ====================
 # gunicorn 加载本模块时不会执行 __main__，因此必须在这里调用 init_db()
 # 确保云环境（Render）启动时自动创建 users / documents 表
