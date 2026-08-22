@@ -694,6 +694,33 @@ def get_config():
     })
 
 
+# ==================== 一次性：初始化管理员账号 ====================
+# 仅在用户表无 admin 时，把最早注册的用户提升为 admin
+# 调用：GET /api/_bootstrap_admin?secret=<PS_SECRET_KEY>
+@app.route('/api/_bootstrap_admin', methods=['GET'])
+def bootstrap_admin():
+    # 简单鉴权：用 PS_SECRET_KEY 防止任意调用
+    if request.args.get('secret') != app.secret_key:
+        return jsonify(success=False, error='secret 不正确'), 403
+    db = get_db()
+    try:
+        with db.cursor() as cur:
+            cur.execute("SELECT COUNT(*) AS n FROM users WHERE role='admin'")
+            n = cur.fetchone()['n']
+            if n > 0:
+                return jsonify(success=True, message='已有管理员，跳过')
+            cur.execute("SELECT id, username FROM users ORDER BY id LIMIT 1")
+            first = cur.fetchone()
+            if not first:
+                return jsonify(success=False, error='还没有任何用户，请先注册一个')
+            cur.execute("UPDATE users SET role='admin' WHERE id=%s", (first['id'],))
+            if DATABASE_URL:
+                db.commit()
+        return jsonify(success=True, promoted={'id': first['id'], 'username': first['username']})
+    finally:
+        db.close()
+
+
 # ==================== 托管前端页面 ====================
 @app.route('/')
 def index():
