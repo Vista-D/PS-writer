@@ -2952,7 +2952,14 @@ ${userInfo}
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
-      const data = await res.json();
+      let data = null;
+      try { data = await res.json(); } catch (_) { data = null; }
+      if (!data) {
+        $el('authError').textContent = res.status >= 500
+          ? `服务器出错（HTTP ${res.status}）：数据库暂不可用，请稍后重试`
+          : `服务器返回异常（HTTP ${res.status}），请稍后重试`;
+        return;
+      }
       if (data.success) {
         showUser(data.user);
         alert(authMode === 'login' ? '✅ 登录成功！' : '✅ 注册成功！');
@@ -2960,7 +2967,7 @@ ${userInfo}
         $el('authError').textContent = data.error || '操作失败，请重试';
       }
     } catch (e) {
-      $el('authError').textContent = '无法连接服务器，请确认已运行 python app.py';
+      $el('authError').textContent = '网络请求失败：无法连接到服务器，请检查网络后重试';
     }
   }
 

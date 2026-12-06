@@ -823,11 +823,72 @@ def test_deepseek():
 # ==================== 自动建库建表（关键） ====================
 # gunicorn 加载本模块时不会执行 __main__，因此必须在这里调用 init_db()
 # 确保云环境（Render）启动时自动创建 users / documents 表
+INIT_DB_ERROR = ''
 try:
     init_db()
     print('[init_db] 数据库表已就绪')
 except Exception as _init_err:
-    print(f'[init_db] 初始化跳过或失败: {_init_err}')
+    INIT_DB_ERROR = f'{type(_init_err).__name__}: {_init_err}'
+    print(f'[init_db] 初始化跳过或失败: {INIT_DB_ERROR}')
+
+
+# ==================== 数据库健康检查 ====================
+@app.route('/api/health/db')
+def health_db():
+    """诊断接口：直接暴露数据库真实状态，便于排查登录 500"""
+    info = {
+        'has_database_url': bool(DATABASE_URL),
+        'db_kind': 'postgresql' if DATABASE_URL else 'mysql',
+        'init_error': INIT_DB_ERROR,
+    }
+    if DATABASE_URL:
+        # 隐藏连接串中的密码
+        try:
+            from urllib.parse import urlsplit
+            u = urlsplit(DATABASE_URL)
+            info['db_host'] = u.hostname
+            info['db_port'] = u.port
+            info['db_name'] = (u.path or '').lstrip('/')
+        except Exception:
+            pass
+    db = None
+    try:
+        db = get_db()
+        info['connect_ok'] = True
+        try:
+            with db.cursor() as cur:
+                cur.execute('SELECT COUNT(*) AS n FROM users')
+                info['users_count'] = cur.fetchone()['n']
+            info['table_ok'] = True
+        except Exception as te:
+            info['table_ok'] = False
+            info['table_error'] = f'{type(te).__name__}: {te}'
+        info.update(ok=info.get('table_ok', False),
+                    message='数据库连接正常' if info.get('table_ok') else '数据库可连接，但 users 表不可用')
+        return jsonify(success=True, **info)
+    except Exception as e:
+        info.update(ok=False, connect_ok=False,
+                    message=f'数据库连接失败: {type(e).__name__}: {e}')
+        return jsonify(success=False, **info), 503
+    finally:
+        if db is not None:
+            try:
+                db.close()
+            except Exception:
+                pass
+
+
+# ==================== 全局异常 → JSON ====================
+@app.errorhandler(Exception)
+def _handle_uncaught(e):
+    """把未捕获异常统一成 JSON，避免前端拿到 HTML 错误页后误判为『连不上服务器』"""
+    from werkzeug.exceptions import HTTPException
+    if isinstance(e, HTTPException):
+        return e
+    if DATABASE_URL and isinstance(e, psycopg2.OperationalError):
+        return jsonify(success=False,
+                       error='数据库连接失败：云端数据库不可用（可能已过期或被删除）'), 503
+    return jsonify(success=False, error=f'服务器内部错误：{type(e).__name__}: {e}'), 500
 
 
 if __name__ == '__main__':
